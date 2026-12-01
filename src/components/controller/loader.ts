@@ -1,4 +1,4 @@
-interface ILoaderOptions { [prop: string]: string };
+interface ILoaderOptions { [prop: string]: string | undefined };
 interface IMakeUrlOptions { [prop: string]: string };
 interface IGetRespOptions {
   endpoint: string;
@@ -7,10 +7,10 @@ interface IGetRespOptions {
 type ILoadCallback = (data: any) => void;
 
 class Loader {
-  baseLink: string;
-  options: ILoaderOptions;
+  baseLink: string | undefined;
+  options: ILoaderOptions | undefined;
 
-  constructor(baseLink: string, options: ILoaderOptions) {
+  constructor(baseLink: string | undefined, options: ILoaderOptions | undefined) {
     this.baseLink = baseLink;
     this.options = options;
   }
